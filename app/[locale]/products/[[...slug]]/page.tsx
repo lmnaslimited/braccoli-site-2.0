@@ -77,7 +77,6 @@ export async function generateStaticParams({
     new clSlugsTransformer('products', ioQuery);
 
   const slugs: TslugsTarget = await ioTransformer.execute({ locale });
-  console.log("PRODUCT SLUGS:", slugs);
 
   return slugs.map((item) => ({
     slug:
