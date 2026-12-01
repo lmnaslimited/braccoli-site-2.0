@@ -3,8 +3,8 @@ import type { Metadata, Viewport } from 'next'
 import "@repo/ui/globals.css"
 import { GeistSans } from 'geist/font/sans'
 import { fnGetCacheData } from '../utils/strapi/get-data'
-import ChatInit from "../components/chat-int"
 import ClientLayout from "..//components/client-layout"
+import NewsletterIdentifyListener from "../components/newsletter-identify-listener"
 import Footer from "@repo/ui/components/footer"
 import Navbar from "@repo/ui/components/navbar"
 import { ThemeProvider } from "@repo/ui/components/theme-provider"
@@ -12,6 +12,11 @@ import { clTransformerFactory } from "@repo/middleware"
 import { Tcontext, TfooterTarget, TglobalMetaTarget, TnavbarTarget, TseoIcons } from "@repo/middleware/types"
 // import ChatDrawer from "../components/chat-drawer"
 // import { CTAContextProvider } from "@repo/ui/context/cta-context-provider"
+import AppRecaptchaProvider from "@repo/ui/components/recaptcha-provider"
+import { AuthProvider } from "@repo/ui/components/auth/authContext"
+import { fnGetStatus } from "../utils/strapi/get-status"
+// import Banner from "@repo/ui/components/banner"
+import { ApprovalProvider } from "@repo/ui/components/auth/approvalContext"
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -89,23 +94,43 @@ export default async function RootLayout({
   children: React.ReactNode
 }>) {
   const { locale } = await params
-  const context: Tcontext = { locale: locale }
+  const LStatus = await fnGetStatus()
+  const LdContext: Tcontext = { locale: locale, status: LStatus }
 
-  const footerData: TfooterTarget = await fnGetCacheData(
-    context,
+  const LdFooterData: TfooterTarget = await fnGetCacheData(
+    LdContext,
     clTransformerFactory.createTransformer("footer")
   )
 
-  const navbarData: TnavbarTarget = await fnGetCacheData(
-    context,
+  const LdNavbarData: TnavbarTarget = await fnGetCacheData(
+    LdContext,
     clTransformerFactory.createTransformer("navbar")
+  )
+
+  // Get the Banner details from strapi
+  // const LdBannerSettings = await fnGetCacheData(
+  //   LdContext, 
+  //   clTransformerFactory.createTransformer("bannerSetting")
+  // )
+
+  // Get the login and env details from strapi
+  const LdLoginSettings = await fnGetCacheData(
+    LdContext, 
+    clTransformerFactory.createTransformer("loginAndSignUp")
   )
 
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`${GeistSans.className}`}>
+      <AuthProvider>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-          <Navbar idNavbar={navbarData} />
+        <AppRecaptchaProvider>
+        <ApprovalProvider loginSettings={LdLoginSettings} iStatus={LStatus}>
+          {/* navbar and banner will stickto the top */}
+        <div className="sticky top-0 z-50">
+          {/* <Banner idBanner={LdBannerSettings}/> */}
+          <Navbar idNavbar={LdNavbarData} />
+        </div>
           <main className="">
             <ClientLayout>
               {/* <CTAContextProvider> */}
@@ -114,9 +139,13 @@ export default async function RootLayout({
               {/* </CTAContextProvider> */}
             </ClientLayout>
           </main>
-          <Footer idFooter={footerData} />
+          <Footer idFooter={LdFooterData} />
+          </ApprovalProvider>
+          </AppRecaptchaProvider>
         </ThemeProvider>
-        <ChatInit />
+        <NewsletterIdentifyListener />
+        </AuthProvider>
+        {/* <ChatInit /> */}
       </body>
     </html>
   )

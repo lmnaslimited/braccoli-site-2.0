@@ -6,13 +6,24 @@ import { useParams } from 'next/navigation';
 import { useState, useRef, type ReactNode, useEffect } from "react"
 import { CheckCircle, X } from "lucide-react"
 import { Button } from "@repo/ui/components/ui/button"
-import { SectionForm } from "@repo/ui/components/form"
+// import { SectionForm } from "@repo/ui/components/form"//
+import { DynamicForm } from "@repo/ui/components/contact/DynamicForm"
 import { generateSchemaFromFields } from '@repo/ui/lib/zod-transformation'
-import { type TformMode, type TcaseStudies, type TtrendCardProps, type TformConfig, TbenefitPdfData } from "@repo/middleware/types"
+import {
+  type TformMode,
+  type TcaseStudies,
+  type TtrendCardProps,
+  type TformConfig,
+  TbenefitPdfData,
+} from "@repo/middleware/types";
+
+import { identifyPostHogFormSubmitter } from "../lib/posthog-identify";
 
 type OptionalRenderParams = {
-    idData?: TtrendCardProps;
-    idPdfData?: TcaseStudies | TbenefitPdfData;
+  idData?: TtrendCardProps;
+  idPdfData?: TcaseStudies | TbenefitPdfData;
+  wrapperClassName?: string;
+  containerClassName?: string;
 };
 
 export const useFormHandler = () => {
@@ -51,6 +62,48 @@ export const useFormHandler = () => {
     )
     const RefStore = useRef<Record<string, React.RefObject<HTMLDivElement>>>({})
     const FormRef = useRef<HTMLDivElement>(null)
+
+    const fnGetFormSource = (iFormId: string) => {
+        switch (iFormId) {
+            case "booking":
+                return "booking_form"
+            case "contact":
+                return "contact_form"
+            case "download":
+                return "case_study_download"
+            case "webinar":
+                return "webinar_form"
+            default:
+                return `${iFormId}_form`
+        }
+    }
+
+    const fnHandleSuccessfulSubmit = (idPayload: {
+        formData: Record<string, unknown>
+        formId: string
+        formTitle?: string
+        meta?: Record<string, unknown>
+    }) => {
+        const LCaseStudyName = idPayload.meta?.case_study_name as string | undefined
+        const LIdentifyFormId = idPayload.formId === "download" ? "case_study" : idPayload.formId
+
+        identifyPostHogFormSubmitter(
+            idPayload.formData,
+            {
+                formId: LIdentifyFormId,
+                formTitle: idPayload.formTitle,
+                formSource: fnGetFormSource(idPayload.formId),
+                lastCaseStudyName: idPayload.formId === "download" ? LCaseStudyName : undefined,
+                newsletterOptIn: idPayload.formData.newsletter === true,
+            },
+        )
+
+        if (idPayload.formId === "download") {
+            posthog.capture("case_study_download_requested", {
+                case_study_name: LCaseStudyName,
+            })
+        }
+    }
 
     const LdSectionRefs = (key: string): React.RefObject<HTMLDivElement> => {
         if (!RefStore.current[key]) {
@@ -94,6 +147,13 @@ export const useFormHandler = () => {
         }
     }
 
+    const fnCloseForm = () => {
+    fnSetActiveSection(null);
+    fnSetFormMode(null);
+    fnSetFormTitle(null);
+    fnSetSuccessMessage(null);
+};
+
     /**
      * Handles successful form submissions.
      * This function displays a success message in place of the form
@@ -127,7 +187,12 @@ export const useFormHandler = () => {
      * based on the current state and section ID.
      */
     const fnRenderFormBelowSection = (iSectionId: string, idOptions: OptionalRenderParams = {}): ReactNode => {
-        const { idData, idPdfData } = idOptions;
+        const {
+    idData,
+    idPdfData,
+    wrapperClassName = "w-full bg-background py-8",
+    containerClassName = "container mx-auto px-4",
+} = idOptions;
         const shouldShowForm = ActiveSection === iSectionId && FormMode !== null
         const shouldShowSuccess = SuccessMessage?.section === iSectionId
 
@@ -149,42 +214,63 @@ export const useFormHandler = () => {
             }
 
         return (
-            <div className="w-full bg-background py-8" ref={FormRef}>
-                <div className="container mx-auto px-4">
-                    {shouldShowSuccess ? (
-                        <div className="max-w-lg mx-auto bg-background rounded-lg shadow-md p-4 text-center">
-                            <CheckCircle className="w-12 h-12 text-green-500 mx-auto mb-2" />
-                            <h3 className="text-xl font-bold mb-2">{SuccessMessage?.title}</h3>
-                            <p className="mb-6">{SuccessMessage?.message}</p>
-                            <Button
-                                type="button"
-                                variant="outline"
-                                onClick={() => {
-                                    fnSetSuccessMessage(null)
-                                    fnSetActiveSection(null)
-                                    setTimeout(() => {
-                                        window.scrollTo({ top: 0, behavior: "smooth" })
-                                    }, 300)
-                                }}
-                            >
-                                <X />
-                            </Button>
-                        </div>
-                    ) : LdFormConfig ? (
-                        <SectionForm
-                            config={LdFormConfig as TformConfig}
-                            onSuccess={fnHandleFormSuccess}
-                            onCancel={() => {
-                                fnSetActiveSection(null)
-                            }}
-                            data={idData || null}
-                            pdfData={idPdfData || null}
-                        />
-                    ) : null}
+<div className={wrapperClassName} ref={FormRef}>
+    <div className={containerClassName}>
+              {shouldShowSuccess ? (
+                <div className="max-w-lg mx-auto bg-background rounded-lg shadow-md p-4 text-center">
+                  <CheckCircle className="w-12 h-12 text-green-500 mx-auto mb-2" />
+                  <h3 className="text-xl font-bold mb-2">
+                    {SuccessMessage?.title}
+                  </h3>
+                  {(() => {
+                    const LformattedMessage =SuccessMessage.message.replace(/\\n/g, "\n")
+
+                    const [LFirstLine, ...LRest] = LformattedMessage.split("\n")
+                        return (
+                            <>
+                            <p className="mt-2 whitespace-pre-line">
+                            {LFirstLine}
+                            </p>
+
+                            {LRest.length > 0 && (
+                                <p className="mt-2 whitespace-pre-line">
+                                {LRest.join("\n")}
+                                </p>
+                            )}
+                             </>
+                                            )
+                        })()}
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={() => {
+                      fnSetSuccessMessage(null);
+                      fnSetActiveSection(null);
+                      setTimeout(() => {
+                        window.scrollTo({ top: 0, behavior: "smooth" });
+                      }, 300);
+                    }}
+                  >
+                    <X />
+                  </Button>
                 </div>
+              ) : LdFormConfig ? (
+                <DynamicForm
+                  config={LdFormConfig as TformConfig}
+                  onSuccess={fnHandleFormSuccess}
+                  onSuccessfulSubmit={fnHandleSuccessfulSubmit}
+                  onCancel={() => {
+                    fnSetActiveSection(null);
+                  }}
+                  data={idData || null}
+                  pdfData={idPdfData || null}
+                />
+              ) : null}
             </div>
-        )
+          </div>
+        );
     }
 
-    return { fnHandleFormButtonClick, fnHandleFormSuccess, fnRenderFormBelowSection, LdSectionRefs, FormRef }
+    return { fnHandleFormButtonClick, fnHandleFormSuccess, fnRenderFormBelowSection, LdSectionRefs, FormRef, ActiveSection,
+    fnCloseForm }
 }

@@ -4,19 +4,17 @@ import Link from "next/link";
 import Hero from "@repo/ui/components/hero";
 import FAQs from "@repo/ui/components/faq";
 import Callout from "@repo/ui/components/callout";
-import Feature from "@repo/ui/components/feature";
-import CustomCard from "@repo/ui/components/custom-card";
-import LogoShowcase from "@repo/ui/components/logo-showcase";
+import ProductArchitecture from "@repo/ui/components/product-architecture";
 import TitleSubtitle from "@repo/ui/components/title-subtitle";
 import { Button } from "@repo/ui/components/ui/button";
 import { useFormHandler } from "../../hooks/form-handler";
 import { getIconComponent } from "@repo/ui/lib/icon";
+import TestimonialSlider from "@repo/ui/components/testimonials-slider";
+import ProblemSolution from "@repo/ui/components/problem-solution";
 
-import { MessageSquare, Users, Lightbulb, Globe } from "lucide-react";
 import {
   Tbutton,
   TcalloutProps,
-  TfeatureProps,
   TformMode,
   TheroSection,
   ThomePageTarget,
@@ -25,32 +23,25 @@ import { useWidgetHandler } from "../../hooks/widget-handler";
 import { widgetRegistry } from "../../lib/widget-registry";
 
 export default function Home({ idHome }: { idHome: ThomePageTarget }) {
-  const { fnHandleFormButtonClick, fnRenderFormBelowSection, LdSectionRefs } =
-    useFormHandler();
+const {
+  fnHandleFormButtonClick,
+  fnRenderFormBelowSection,
+  LdSectionRefs,
+  ActiveSection,
+  fnCloseForm,
+} = useFormHandler();
 
-  const { openCTA, renderWidget } = useWidgetHandler();
-
-  // Trending Now Section Icons
-  const LaTrendingNowIcons = [
-    <MessageSquare key="message" className="h-10 w-10 text-primary" />,
-    <Users key="users" className="h-10 w-10 text-primary" />,
-    <Lightbulb key="lightbulb" className="h-10 w-10 text-primary" />,
-    <Globe key="globe" className="h-10 w-10 text-primary" />,
-  ];
-
-  // Painpoint Section Severities
-  const LaPainpointSeverities = [85, 78, 92, 70];
 
   const renderIcon = (icon: Tbutton["icon"]) => {
-    const iconName = typeof icon === "string" ? icon : "HelpCircle";
-    const IconComponent = getIconComponent(iconName);
-    return <IconComponent className="w-5 h-5" />;
+    const LIconName = typeof icon === "string" ? icon : "HelpCircle";
+    const LIconComponent = getIconComponent(LIconName);
+    return <LIconComponent className="w-5 h-5" />;
   };
 
   return (
     <div>
       {/* Hero Section */}
-      <section>
+      <section ref={LdSectionRefs("containerOne")} id="heroSection">
         <Hero
           idHero={
             {
@@ -62,185 +53,57 @@ export default function Home({ idHome }: { idHome: ThomePageTarget }) {
               })),
             } as TheroSection
           }
-          onButtonClick={(formMode, label,benefitMode) =>
-            openCTA("containerOne", {
-              formMode,
-              label,
-              benefitMode,
-            })
-          }
+onButtonClick={(mode, formTitle) =>
+  fnHandleFormButtonClick(
+    mode as TformMode,
+    "containerOne",
+    formTitle,
+  )
+}
         />
 
         {renderWidget("containerOne", widgetRegistry)}
       </section>
 
-      {/* Problem Section */}
-      <section className="bg-grayBackground">
-        <Feature
-          idFeature={
-            {
-              ...idHome.home.problemSection[0],
-              iShowButton: true,
-              buttonPosition: "header",
-            } as TfeatureProps
-          }
-        />
-      </section>
-
-      {/* Why Section */}
-
-      {/* Business Problem Section */}
-      <section className="bg-background" ref={LdSectionRefs("containerTwo")}>
-        <div className="py-24 px-4 border-t bg-grayBackground">
-          <div className="max-w-4xl mx-auto">
-            <TitleSubtitle
-              idTitle={{
-                ...idHome.home.calloutSection[0]?.header,
-                className: "m-0 items-center justify-center text-primary",
-                headingClass: "text-3xl sm:text-4xl tracking-normal",
-                descripClass: "max-w-lg mx-auto",
-              }}
-            />
-            <div className="space-y-8 py-20">
-              {idHome.home.calloutSection[0]?.list.map((point, index) => (
-                <div key={index}>
-                  <div className="flex justify-between items-center mb-2 text-primary">
-                    <span className="font-medium ">{point.icon}</span>
-                    <span className="text-sm font-medium">
-                      {point.description}
-                    </span>
-                  </div>
-                  <div className="w-full bg-background rounded-full border border-black/50 h-2.5 mb-2">
-                    <div
-                      className="bg-primary h-2.5 rounded-full"
-                      style={{ width: `${LaPainpointSeverities[index]}%` }}
-                    ></div>
-                  </div>
-                  <p className="text-muted-foreground">{point.label}</p>
-                </div>
-              ))}
-            </div>
-            <div className="flex flex-col gap-4 sm:flex-row items-center justify-center">
-              {idHome.home.calloutSection[0]?.buttons.map((idBtn, iIndex) =>
-                idBtn.href ? (
-                  <Link href={idBtn.href} key={iIndex}>
-                    <Button
-                      key={iIndex}
-                      size="lg"
-                      className="gap-4"
-                      variant={
-                        (idBtn.variant as Tbutton["variant"]) ?? "default"
-                      }
-                    >
-                      {idBtn.label} {renderIcon(idBtn.icon)}
-                    </Button>
-                  </Link>
-                ) : (
-                  <Button
-                    key={iIndex}
-                    size="lg"
-                    className="gap-4"
-                    variant={(idBtn.variant as Tbutton["variant"]) ?? "default"}
-                    onClick={() =>
-                      idBtn.formMode &&
-                      fnHandleFormButtonClick(
-                        idBtn.formMode as TformMode,
-                        "containerTwo",
-                        idBtn.label,
-                      )
-                    }
-                  >
-                    {idBtn.label} {renderIcon(idBtn.icon)}
-                  </Button>
-                ),
-              )}
-            </div>
-          </div>
-        </div>
-        {fnRenderFormBelowSection("containerTwo")}
-      </section>
-
-      {/* Product Section */}
-      <section className="py-16 bg-accent">
-        <Feature
-          idFeature={
-            {
-              ...idHome.home.problemSection[2],
-              layout: "centered",
-              iShowButton: true,
-              buttonPosition: "bottom-center",
-            } as TfeatureProps
-          }
-        />
-      </section>
-
       {/* Social Proof Section */}
-      <section className="py-24 bg-background">
+      <section className="py-24 bg-accent" id="socialProofSection">
         <div className="container mx-auto px-6">
           <div className="max-w-5xl mx-auto">
+            {/* Section Heading */}
             <TitleSubtitle
               idTitle={{
                 ...idHome.home.socialSection.heading,
-                className: "lg:text-center items-center m-0",
+                className: "text-center items-center m-0",
                 headingClass:
                   "text-base md:text-base text-muted-foreground font-semibold tracking-wide uppercase",
                 descripClass:
                   "text-3xl leading-8 font-extrabold tracking-tight text-primary md:text-4xl max-w-full",
               }}
             />
-            <div className="flex items-center justify-center">
-              <div className="max-w-7xl ">
-                <LogoShowcase
-                  idLogoProps={{
-                    logos: idHome.home.successClients,
-                    variant: "grid",
-                    logoSize: "large",
-                    logosPerRow: 4,
-                  }}
-                />
-              </div>
-            </div>
-            <div className="grid md:grid-cols-2 gap-8 py-8">
-              {idHome.home.testimonials.map((idCard, iIndex) => (
-                <CustomCard
-                  key={iIndex}
-                  idCardProps={{
-                    header: {
-                      ...idCard.header,
-                      descripClass:
-                        "italic md:text-lg text-lg text-primary/80 italic mb-8 md:leading-relaxed leading-relaxed",
-                      headingClass: "m-0",
-                    },
-                    className: "max-w-lg",
-                    image: {
-                      svg: idCard.image?.svg,
-                      alternate: idCard.image?.alternate ?? "",
-                      className: "h-12 w-12 text-primary/10 mx-4 mt-4",
-                    },
-                    avatar: idCard.avatar,
-                    avatarDetails: idCard.avatarDetails,
-                    namePosition: "bottom",
-                    footerClassName: "items-start",
-                  }}
-                />
-              ))}
-            </div>
 
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-8 mb-12">
+            {/* Automatic Testimonial Slider */}
+            <TestimonialSlider idTestimonials={idHome.home.testimonials} />
+
+            {/* Social Proof Metrics */}
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-8 mb-12 mt-12">
               {idHome.home.socialSection.highlight?.map((item, iIndex) => (
                 <div className="text-center" key={iIndex}>
                   <p className="text-3xl font-light mb-2">{item.description}</p>
-                  <div className="h-0.5 w-8 bg-primary mx-auto mb-2"></div>
+
+                  <div className="h-0.5 w-8 bg-primary mx-auto mb-2" />
+
                   <p className="text-sm text-primary">{item.label}</p>
                 </div>
               ))}
             </div>
+
+            {/* call to action */}
             <div className="mt-8 text-center">
               {idHome.home.socialSection.buttons[0]?.href && (
-                <Link href={idHome.home.socialSection.buttons[0]?.href}>
+                <Link href={idHome.home.socialSection.buttons[0].href}>
                   <Button size="lg">
-                    {idHome.home.socialSection.buttons[0]?.label}{" "}
-                    {renderIcon(idHome.home.socialSection.buttons[0]?.icon)}
+                    {idHome.home.socialSection.buttons[0].label}{" "}
+                    {renderIcon(idHome.home.socialSection.buttons[0].icon)}
                   </Button>
                 </Link>
               )}
@@ -249,41 +112,64 @@ export default function Home({ idHome }: { idHome: ThomePageTarget }) {
         </div>
       </section>
 
-      {/* Callout Section */}
-      <section className="bg-accent" ref={LdSectionRefs("containerThree")}>
-        <Callout
-          idCallout={
-            {
-              ...idHome.home.calloutSection[1],
-              layout: "simple",
-            } as TcalloutProps
-          }
-          onButtonClick={(mode, formTitle) =>
-            fnHandleFormButtonClick(
-              mode as TformMode,
-              "containerThree",
-              formTitle,
-            )
+      {/* Problem-Solution Section */}        
+      <section className="py-24" id="problemSolutionSection">
+        <div className="container mx-auto px-4">
+          <TitleSubtitle
+            idTitle={{
+              ...idHome.home.problemSolutionHeader,
+              className: "text-center items-center m-0",
+              headingClass: "text-3xl sm:text-4xl tracking-normal",
+              descripClass: "max-w-lg mx-auto",
+            }}
+          />
+        </div>
+        <ProblemSolution
+          idData={idHome.home.problemSolutionSection}
+          onFormButtonClick={(mode, label) =>
+            fnHandleFormButtonClick(mode, "containerTwo", label)
           }
         />
-        {fnRenderFormBelowSection("containerThree")}
+
+        {fnRenderFormBelowSection("containerTwo")}
       </section>
 
-      {/* Problem Section */}
-      <section className="py-16">
-        <Feature
-          idFeature={
-            {
-              ...idHome.home.problemSection[3],
-              layout: "centered",
-              iShowButton: false,
-            } as TfeatureProps
+      {/* Products Architecture Section */}
+      <section
+        className="bg-accent py-20" id="productArchitectureSection"
+        ref={LdSectionRefs("containerThree")}
+        >
+        <div className="container mx-auto px-4">
+          <div className="mb-12">
+            <TitleSubtitle
+              idTitle={{
+                ...idHome.home.productArchitectureHeader,
+                className: "text-center text-justify items-center m-0",
+                headingClass: "text-3xl sm:text-4xl tracking-normal",
+                descripClass: "max-w-4xl mx-auto",
+              }}
+            />
+          </div>
+        </div>
+
+        <ProductArchitecture
+          idData={idHome.home.productArchitectureSection}
+          activeFormSection={ActiveSection}
+          onFormButtonClick={(mode, sectionId, label) =>
+            fnHandleFormButtonClick(mode, sectionId, label)
           }
+          renderFormBelowSection={(sectionId) =>
+            fnRenderFormBelowSection(sectionId, {
+              wrapperClassName: "w-full bg-transparent py-0",
+              containerClassName: "w-full px-0",
+            })
+          }
+          onFormClose={fnCloseForm}
         />
       </section>
 
       {/* FAQ Section */}
-      <section className="bg-grayBackground">
+      <section className="bg-grayBackground" id="faqSection">
         <div className="max-w-7xl mx-auto py-12 px-4 sm:py-16 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto divide-y-2 divide-muted">
             <h2 className="text-center text-3xl font-extrabold text-primary sm:text-4xl">
@@ -299,7 +185,7 @@ export default function Home({ idHome }: { idHome: ThomePageTarget }) {
         <Callout
           idCallout={
             {
-              ...idHome.home.calloutSection[2],
+              ...idHome.home.calloutSection[0],
               layout: "simple",
             } as TcalloutProps
           }
@@ -312,63 +198,6 @@ export default function Home({ idHome }: { idHome: ThomePageTarget }) {
           }
         />
         {fnRenderFormBelowSection("containerFour")}
-      </section>
-
-      {/* Trending Now Section */}
-      <section className="py-24 bg-background">
-        <div className="container mx-auto px-6">
-          <div className="max-w-5xl mx-auto">
-            <div className=" mb-16">
-              <TitleSubtitle
-                idTitle={{
-                  ...idHome.home.trendingNowSection.header,
-                  className: "lg:text-center items-center m-0",
-                  headingClass:
-                    "text-base md:text-base text-muted-foreground font-semibold tracking-wide uppercase",
-                  descripClass:
-                    "text-3xl leading-8 font-extrabold tracking-tight text-primary md:text-4xl max-w-full",
-                }}
-              />
-            </div>
-            <div className="bg-background border border-foreground p-10">
-              <div className="flex flex-col md:flex-row items-center justify-between gap-8">
-                <div className="max-w-md">
-                  <h3 className="text-2xl font-light mb-4">
-                    {idHome.home.trendingNowSection.title}
-                  </h3>
-                  <p className="text-primary mb-6">
-                    {idHome.home.trendingNowSection.subtitle}
-                  </p>
-
-                  {idHome.home.trendingNowSection.buttons[0]?.href && (
-                    <Link
-                      href={idHome.home.trendingNowSection.buttons[0]?.href}
-                    >
-                      {" "}
-                      <Button size="lg">
-                        {idHome.home.trendingNowSection.buttons[0]?.label}
-                        {renderIcon(
-                          idHome.home.trendingNowSection.buttons[0]?.icon,
-                        )}
-                      </Button>
-                    </Link>
-                  )}
-                </div>
-
-                <div className="grid grid-cols-2 gap-4">
-                  {LaTrendingNowIcons.map((icon, idx) => (
-                    <div
-                      key={idx}
-                      className="w-32 h-32 bg-accent flex items-center justify-center"
-                    >
-                      {icon}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
       </section>
     </div>
   );

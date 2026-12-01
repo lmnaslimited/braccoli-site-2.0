@@ -1,0 +1,36 @@
+{
+  "en": {
+    "metadata": {
+      "title": "LensCloud — Now Live",
+      "description": "LensCloud is now live. Deploy and operate LENS in the cloud without managing servers, infrastructure, security, or upgrades. Get started with LensCloud."
+    },
+    "common": {
+      "talkToSales": "Talk to sales"
+    },
+    "control": {
+      "badge": "Now live",
+      "titleBefore": "LensCloud",
+      "highlight": "is live.",
+      "subtitle": "Deploy and operate LENS in the cloud without managing servers, infrastructure, security, or upgrades.",
+      "joinWaitlist": "Get started",
+      "exploreBtn": "Explore LensCloud"
+    }
+  },
+  "de": {
+    "metadata": {
+      "title": "LensCloud — Jetzt live",
+      "description": "LensCloud ist jetzt live. Stellen Sie LENS in der Cloud bereit und betreiben Sie es, ohne Server, Infrastruktur, Sicherheit oder Upgrades selbst verwalten zu müssen. Starten Sie mit LensCloud."
+    },
+    "common": {
+      "talkToSales": "Vertrieb kontaktieren"
+    },
+    "control": {
+      "badge": "Jetzt live",
+      "titleBefore": "LensCloud",
+      "highlight": "ist live.",
+      "subtitle": "Stellen Sie LENS in der Cloud bereit und betreiben Sie es, ohne Server, Infrastruktur, Sicherheit oder Upgrades selbst verwalten zu müssen.",
+      "joinWaitlist": "Jetzt starten",
+      "exploreBtn": "LensCloud erkunden"
+    }
+  }
+}
