@@ -13,6 +13,7 @@
     "@react-pdf/renderer": "^4.3.0",
     "@repo/middleware": "workspace:*",
     "@repo/ui": "workspace:*",
+    "@resvg/resvg-js": "^2.6.2",
     "@rudderstack/analytics-js": "^3.24.3",
     "libphonenumber-js": "^1.12.6",
     "next": "15.1.11",
