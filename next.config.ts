@@ -8,6 +8,12 @@ const nextConfig: NextConfig = {
   // Example:
   // /about and /about/ will both work without redirecting.
   skipTrailingSlashRedirect: true,
+  // Prevent Webpack from bundling native .node binaries used by @resvg/resvg-js
+  serverExternalPackages: ["@resvg/resvg-js"],
+  // Prevents Next.js from tracing the @resvg/resvg-js package for serverless deployments.
+  outputFileTracingIncludes: {
+  "/api/pdf-generator": ["../../packages/ui/src/components/pdf/fonts/**/*"],
+  },
 
   async rewrites() {
     return [
