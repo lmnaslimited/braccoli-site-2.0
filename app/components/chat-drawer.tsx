@@ -9,7 +9,7 @@ import type {
   TbenefitPdfData,
   TbenefitType,
   TformMode,
-} from "@repo/middleware/types";
+} from "@repo/middleware/types"
 
 import type { DiscoveryQuestion } from "../types/engine";
 import type { TuserSession } from "@repo/middleware/types";
@@ -35,7 +35,7 @@ export default function ChatDrawer({ benefitType }: Props) {
 
   const { fnHandleFormButtonClick, fnRenderFormBelowSection } = useFormHandler();
 
-  // Reference for chat container element used for scrolling behavior
+  // Reference for chat container element used for scrolling behavioir
   const LdChatScrollRef = useRef<HTMLDivElement | null>(null);
   // Reference to track whether initial setup logic has already executed
   const LInitializedRef = useRef(false);

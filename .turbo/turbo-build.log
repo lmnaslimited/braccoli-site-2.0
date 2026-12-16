@@ -7,3 +7,73 @@
    - Environments: .env
 
  [37m[1m [22m[39m Creating an optimized production build ...
+Browserslist: browsers data (caniuse-lite) is 11 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+Browserslist: browsers data (caniuse-lite) is 11 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+ [32m[1m✓[22m[39m Compiled successfully
+[?25l [37m[1m [22m[39m Linting and checking validity of types  [36m.[39m[2K[1G [37m[1m [22m[39m Linting and checking validity of types  [36m..[39m ⨯ ESLint: Failed to load plugin 'react-hooks' declared in ' » eslint-config-next/core-web-vitals » /home/yuvaraj/Desktop/lmnas-turbo/node_modules/.pnpm/eslint-config-next@15.1.6_eslint@9.19.0_jiti@1.21.7__typescript@5.7.3/node_modules/eslint-config-next/index.js': Cannot find module 'eslint-plugin-react-hooks' Require stack: - /home/yuvaraj/Desktop/lmnas-turbo/apps/braccoli-site-2.0/__placeholder__.js Referenced from: /home/yuvaraj/Desktop/lmnas-turbo/node_modules/.pnpm/eslint-config-next@15.1.6_eslint@9.19.0_jiti@1.21.7__typescript@5.7.3/node_modules/eslint-config-next/index.js
+[2K[1G [37m[1m [22m[39m Linting and checking validity of types  [36m...[39m[2K[1G [37m[1m [22m[39m Linting and checking validity of types  [36m.[39m[2K[1G [37m[1m [22m[39m Linting and checking validity of types  [36m..[39m[2K[1G [37m[1m [22m[39m Linting and checking validity of types  [36m...[39m[2K[1G [37m[1m [22m[39m Linting and checking validity of types  [36m.[39m[2K[1G [37m[1m [22m[39m Linting and checking validity of types  [36m..[39m[2K[1G [37m[1m [22m[39m Linting and checking validity of types  [36m...[39m[2K[1G [37m[1m [22m[39m Linting and checking validity of types  [36m.[39m[2K[1G [37m[1m [22m[39m Linting and checking validity of types  [36m..[39m[2K[1G [37m[1m [22m[39m Linting and checking validity of types  [36m...[39m[2K[1G [37m[1m [22m[39m Linting and checking validity of types  [36m.[39m[2K[1G [37m[1m [22m[39m Linting and checking validity of types  [36m..[39m[2K[1G [37m[1m [22m[39m Linting and checking validity of types  [36m...[39m[2K[1G [37m[1m [22m[39m Linting and checking validity of types  [36m.[39m[2K[1G [37m[1m [22m[39m Linting and checking validity of types  [36m..[39m[2K[1G [37m[1m [22m[39m Linting and checking validity of types  [36m...[39m[2K[1G [37m[1m [22m[39m Linting and checking validity of types  [36m.[39m[2K[1G [37m[1m [22m[39m Linting and checking validity of types  [36m..[39m[2K[1G [37m[1m [22m[39m Linting and checking validity of types  [36m...[39m[2K[1G [37m[1m [22m[39m Linting and checking validity of types  [36m.[39m[2K[1G [37m[1m [22m[39m Linting and checking validity of types  [36m..[39m[2K[1G [37m[1m [22m[39m Linting and checking validity of types  [36m...[39m[2K[1G [37m[1m [22m[39m Linting and checking validity of types  [36m.[39m[2K[1G [37m[1m [22m[39m Linting and checking validity of types  [36m..[39m[2K[1G [37m[1m [22m[39m Linting and checking validity of types  [36m...[39m[2K[1G [37m[1m [22m[39m Linting and checking validity of types  [36m.[39m[2K[1G [37m[1m [22m[39m Linting and checking validity of types  [36m..[39m[2K[1G [37m[1m [22m[39m Linting and checking validity of types  [36m...[39m[2K[1G [37m[1m [22m[39m Linting and checking validity of types  [36m.[39m[2K[1G [37m[1m [22m[39m Linting and checking validity of types  [36m..[39m[2K[1G [37m[1m [22m[39m Linting and checking validity of types  [36m...[39m[2K[1G [37m[1m [22m[39m Linting and checking validity of types  [36m.[39m[2K[1G [37m[1m [22m[39m Linting and checking validity of types  [36m..[39m[2K[1G [37m[1m [22m[39m Linting and checking validity of types  [36m...[39m[2K[1G [37m[1m [22m[39m Linting and checking validity of types  [36m.[39m[2K[1G [37m[1m [22m[39m Linting and checking validity of types  [36m..[39m[2K[1G [37m[1m [22m[39m Linting and checking validity of types  [36m...[39m[2K[1G [37m[1m [22m[39m Linting and checking validity of types  [36m.[39m[2K[1G [37m[1m [22m[39m Linting and checking validity of types  [36m..[39m[2K[1G [37m[1m [22m[39m Linting and checking validity of types  [36m...[39m[2K[1G [37m[1m [22m[39m Linting and checking validity of types  [36m.[39m[2K[1G [37m[1m [22m[39m Linting and checking validity of types  [36m..[39m[2K[1G[?25h [37m[1m [22m[39m Linting and checking validity of types     [32m[1m✓[22m[39m Linting and checking validity of types 
+[?25l [37m[1m [22m[39m Collecting page data  [36m.[39m[2K[1G [37m[1m [22m[39m Collecting page data  [36m..[39m[2K[1G [37m[1m [22m[39m Collecting page data  [36m...[39m[2K[1G [37m[1m [22m[39m Collecting page data  [36m.[39m[2K[1G [37m[1m [22m[39m Collecting page data  [36m..[39m[2K[1G [37m[1m [22m[39m Collecting page data  [36m...[39m[2K[1G [37m[1m [22m[39m Collecting page data  [36m.[39m[2K[1G[?25h [37m[1m [22m[39m Collecting page data     [32m[1m✓[22m[39m Collecting page data 
+[?25l [37m[1m [22m[39m Generating static pages (0/29)  [36m[    ][39m[2K[1G [37m[1m [22m[39m Generating static pages (0/29)  [36m[=   ][39m[2K[1G[?25h [32m[1m✓[22m[39m Generating static pages (29/29)
+[?25l [37m[1m [22m[39m Finalizing page optimization  [36m.[39m[?25l [37m[1m [22m[39m Collecting build traces  [36m.[39m[2K[1G [37m[1m [22m[39m Finalizing page optimization  [36m..[39m[2K[1G [37m[1m [22m[39m Collecting build traces  [36m..[39m[2K[1G [37m[1m [22m[39m Finalizing page optimization  [36m...[39m[2K[1G [37m[1m [22m[39m Collecting build traces  [36m...[39m[2K[1G [37m[1m [22m[39m Finalizing page optimization  [36m.[39m[2K[1G [37m[1m [22m[39m Collecting build traces  [36m.[39m[2K[1G [37m[1m [22m[39m Finalizing page optimization  [36m..[39m[2K[1G [37m[1m [22m[39m Collecting build traces  [36m..[39m[2K[1G [37m[1m [22m[39m Finalizing page optimization  [36m...[39m[2K[1G [37m[1m [22m[39m Collecting build traces  [36m...[39m[2K[1G [37m[1m [22m[39m Finalizing page optimization  [36m.[39m[2K[1G [37m[1m [22m[39m Collecting build traces  [36m.[39m[2K[1G [37m[1m [22m[39m Finalizing page optimization  [36m..[39m[2K[1G [37m[1m [22m[39m Collecting build traces  [36m..[39m[2K[1G [37m[1m [22m[39m Finalizing page optimization  [36m...[39m[2K[1G [37m[1m [22m[39m Collecting build traces  [36m...[39m[2K[1G [37m[1m [22m[39m Finalizing page optimization  [36m.[39m[2K[1G [37m[1m [22m[39m Collecting build traces  [36m.[39m[2K[1G [37m[1m [22m[39m Finalizing page optimization  [36m..[39m[2K[1G [37m[1m [22m[39m Collecting build traces  [36m..[39m[2K[1G [37m[1m [22m[39m Finalizing page optimization  [36m...[39m[2K[1G [37m[1m [22m[39m Collecting build traces  [36m...[39m[2K[1G [37m[1m [22m[39m Finalizing page optimization  [36m.[39m[2K[1G [37m[1m [22m[39m Collecting build traces  [36m.[39m[2K[1G [37m[1m [22m[39m Finalizing page optimization  [36m..[39m[2K[1G [37m[1m [22m[39m Collecting build traces  [36m..[39m[2K[1G [37m[1m [22m[39m Finalizing page optimization  [36m...[39m[2K[1G [37m[1m [22m[39m Collecting build traces  [36m...[39m[2K[1G [37m[1m [22m[39m Finalizing page optimization  [36m.[39m[2K[1G [37m[1m [22m[39m Collecting build traces  [36m.[39m[2K[1G [37m[1m [22m[39m Finalizing page optimization  [36m..[39m[2K[1G [37m[1m [22m[39m Collecting build traces  [36m..[39m[2K[1G [37m[1m [22m[39m Finalizing page optimization  [36m...[39m[2K[1G [37m[1m [22m[39m Collecting build traces  [36m...[39m[2K[1G [37m[1m [22m[39m Finalizing page optimization  [36m.[39m[2K[1G [37m[1m [22m[39m Collecting build traces  [36m.[39m[2K[1G [37m[1m [22m[39m Finalizing page optimization  [36m..[39m[2K[1G [37m[1m [22m[39m Collecting build traces  [36m..[39m[2K[1G [37m[1m [22m[39m Finalizing page optimization  [36m...[39m[2K[1G [37m[1m [22m[39m Collecting build traces  [36m...[39m[2K[1G [37m[1m [22m[39m Finalizing page optimization  [36m.[39m[2K[1G [37m[1m [22m[39m Collecting build traces  [36m.[39m[2K[1G [37m[1m [22m[39m Finalizing page optimization  [36m..[39m[2K[1G [37m[1m [22m[39m Collecting build traces  [36m..[39m[2K[1G [37m[1m [22m[39m Finalizing page optimization  [36m...[39m[2K[1G [37m[1m [22m[39m Collecting build traces  [36m...[39m[2K[1G [37m[1m [22m[39m Finalizing page optimization  [36m.[39m[2K[1G [37m[1m [22m[39m Collecting build traces  [36m.[39m[2K[1G [37m[1m [22m[39m Finalizing page optimization  [36m..[39m[2K[1G [37m[1m [22m[39m Collecting build traces  [36m..[39m[2K[1G [37m[1m [22m[39m Finalizing page optimization  [36m...[39m[2K[1G [37m[1m [22m[39m Collecting build traces  [36m...[39m[2K[1G [37m[1m [22m[39m Finalizing page optimization  [36m.[39m[2K[1G [37m[1m [22m[39m Collecting build traces  [36m.[39m[2K[1G [37m[1m [22m[39m Finalizing page optimization  [36m..[39m[2K[1G [37m[1m [22m[39m Collecting build traces  [36m..[39m[2K[1G [37m[1m [22m[39m Finalizing page optimization  [36m...[39m[2K[1G [37m[1m [22m[39m Collecting build traces  [36m...[39m[2K[1G[?25h [37m[1m [22m[39m Collecting build traces     [32m[1m✓[22m[39m Collecting build traces 
+[2K[1G[?25h [37m[1m [22m[39m Finalizing page optimization     [32m[1m✓[22m[39m Finalizing page optimization 
+
+[4mRoute (app)[24m                              [4mSize[24m     [4mFirst Load JS[24m
+┌ ○ /_not-found                          990 B           [37m[1m107 kB[22m[39m
+├ ƒ /[locale]                            9.35 kB         [37m[1m486 kB[22m[39m
+├ ƒ /[locale]/about-us                   4.07 kB         [37m[1m478 kB[22m[39m
+├ ƒ /[locale]/career                     103 kB          [37m[1m622 kB[22m[39m
+├ ƒ /[locale]/contact                    2.77 kB         [37m[1m575 kB[22m[39m
+├ ƒ /[locale]/event                      3.55 kB         [37m[1m322 kB[22m[39m
+├ ● /[locale]/industries/[slug]          8.03 kB         [37m[1m485 kB[22m[39m
+├ ƒ /[locale]/lenscloud                  2.25 kB         [37m[1m121 kB[22m[39m
+├ ƒ /[locale]/login                      7.4 kB          [37m[1m363 kB[22m[39m
+├ ƒ /[locale]/pricing                    10.2 kB         [37m[1m487 kB[22m[39m
+├ ƒ /[locale]/privacy-policy             2.3 kB          [37m[1m115 kB[22m[39m
+├ ● /[locale]/products/[[...slug]]       5.82 kB         [37m[1m483 kB[22m[39m
+├ ƒ /[locale]/solutions                  6.91 kB         [37m[1m629 kB[22m[39m
+├ ● /[locale]/solutions/[slug]           5.93 kB         [37m[1m521 kB[22m[39m
+├ ƒ /[locale]/terms-and-conditions       2.3 kB          [37m[1m115 kB[22m[39m
+├ ƒ /[locale]/trending-now               6.23 kB         [37m[1m480 kB[22m[39m
+├ ƒ /api/approval-access                 210 B           [37m[1m106 kB[22m[39m
+├ ƒ /api/auth/google                     210 B           [37m[1m106 kB[22m[39m
+├ ƒ /api/auth/google/callback            210 B           [37m[1m106 kB[22m[39m
+├ ƒ /api/auth/login                      210 B           [37m[1m106 kB[22m[39m
+├ ƒ /api/auth/logout                     210 B           [37m[1m106 kB[22m[39m
+├ ƒ /api/auth/me                         210 B           [37m[1m106 kB[22m[39m
+├ ƒ /api/auth/platform                   210 B           [37m[1m106 kB[22m[39m
+├ ƒ /api/auth/reset-pwd                  210 B           [37m[1m106 kB[22m[39m
+├ ƒ /api/auth/signup                     210 B           [37m[1m106 kB[22m[39m
+├ ƒ /api/benefit/benefit-pdf             210 B           [37m[1m106 kB[22m[39m
+├ ƒ /api/benefit/chat-data               210 B           [37m[1m106 kB[22m[39m
+├ ƒ /api/benefit/run                     210 B           [37m[1m106 kB[22m[39m
+├ ƒ /api/chat/start                      210 B           [37m[1m106 kB[22m[39m
+├ ƒ /api/chat/stream                     210 B           [37m[1m106 kB[22m[39m
+├ ƒ /api/crm                             210 B           [37m[1m106 kB[22m[39m
+├ ƒ /api/event                           210 B           [37m[1m106 kB[22m[39m
+├ ƒ /api/forms                           210 B           [37m[1m106 kB[22m[39m
+├ ƒ /api/job                             210 B           [37m[1m106 kB[22m[39m
+├ ƒ /api/pdf-generator                   210 B           [37m[1m106 kB[22m[39m
+├ ƒ /api/preview                         210 B           [37m[1m106 kB[22m[39m
+├ ƒ /api/session/bootstrap               210 B           [37m[1m106 kB[22m[39m
+├ ƒ /api/session/me                      210 B           [37m[1m106 kB[22m[39m
+├ ƒ /api/social                          210 B           [37m[1m106 kB[22m[39m
+├ ƒ /api/subtitle                        210 B           [37m[1m106 kB[22m[39m
+├ ○ /robots.txt                          0 B                [37m[1m0 B[22m[39m
+└ ○ /sitemap.xml                         0 B                [37m[1m0 B[22m[39m
++ First Load JS shared by all            [37m[1m106 kB[22m[39m
+  ├ chunks/4631-dea3b66c7abb6bde.js      50.8 kB
+  ├ chunks/4ba5fc05-e1a432a21e8a8a3a.js  53 kB
+  └ other shared chunks (total)          2.19 kB
+
+
+ƒ Middleware                             [37m[1m30.3 kB[22m[39m
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses [36mgenerateStaticParams[39m)
+ƒ  (Dynamic)  server-rendered on demand
+
+[?25h

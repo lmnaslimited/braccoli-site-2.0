@@ -24,6 +24,12 @@ export async function POST(request: Request) {
     })
   }
 
+  console.log("Stream request:", {
+  context,
+  answers,
+  messages,
+});
+
   return NextResponse.json({
     message: messages.value,
     nextQuestion:LNextQuestion,

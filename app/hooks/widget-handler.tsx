@@ -23,6 +23,7 @@ export const useWidgetHandler = () => {
     sectionId: string,
     props?: WidgetProps
   ) => {
+    console.log("Opening widget:", widgetName, sectionId, props);
     if (activeSection === sectionId && activeWidget === widgetName) {
       setActiveSection(null)
       setActiveWidget(null)
@@ -41,33 +42,44 @@ export const useWidgetHandler = () => {
     }, 100)
   }
 
-  const openCTA = (
-    sectionId: string,
-    options: {
-      formMode?: TformMode | null
-      benefitMode?: TbenefitType | null
-      label?: string
-    }
-  ) => {
-    if (options.formMode) {
-      openWidget("form", sectionId, {
-        formMode: options.formMode,
-        formTitle: options.label
-      })
-      return
-    }
-
-    if (options.benefitMode) {
-      openWidget("chat", sectionId, {
-        benefitType: options.benefitMode,
-      })
-    }
+const openCTA = (
+  sectionId: string,
+  options: {
+    formMode?: TformMode | null
+    benefitMode?: TbenefitType | null
+    label?: string
   }
+) => {
+  console.log("CTA clicked:", options)
+
+  // Handle the literal "undefined" coming from Strapi
+  const formMode = options.formMode as string | null | undefined
+
+  if (formMode && formMode !== "undefined") {
+    openWidget("form", sectionId, {
+      formMode: formMode as TformMode,
+      formTitle: options.label,
+    })
+    return
+  }
+
+  if (options.benefitMode) {
+    openWidget("chat", sectionId, {
+      benefitType: options.benefitMode,
+    })
+  }
+}
 
   const renderWidget = (
     sectionId: string,
     registry: WidgetRegistry
   ): ReactNode => {
+    console.log("Rendering widget:", {
+  activeSection,
+  activeWidget,
+  widgetProps,
+  registeredWidgets: Object.keys(registry),
+});
     if (activeSection !== sectionId) return null
     if (!activeWidget) return null
 

@@ -31,7 +31,7 @@ const {
   fnCloseForm,
 } = useFormHandler();
 
-
+const { renderWidget, openCTA } = useWidgetHandler();
   const renderIcon = (icon: Tbutton["icon"]) => {
     const LIconName = typeof icon === "string" ? icon : "HelpCircle";
     const LIconComponent = getIconComponent(LIconName);
@@ -113,26 +113,34 @@ onButtonClick={(mode, formTitle) =>
       </section>
 
       {/* Problem-Solution Section */}        
-      <section className="py-24" id="problemSolutionSection">
-        <div className="container mx-auto px-4">
-          <TitleSubtitle
-            idTitle={{
-              ...idHome.home.problemSolutionHeader,
-              className: "text-center items-center m-0",
-              headingClass: "text-3xl sm:text-4xl tracking-normal",
-              descripClass: "max-w-lg mx-auto",
-            }}
-          />
-        </div>
-        <ProblemSolution
-          idData={idHome.home.problemSolutionSection}
-          onFormButtonClick={(mode, label) =>
-            fnHandleFormButtonClick(mode, "containerTwo", label)
-          }
-        />
+{/* Problem-Solution Section */}
+<section className="py-24" id="problemSolutionSection">
+  <div className="container mx-auto px-4">
+    <TitleSubtitle
+      idTitle={{
+        ...idHome.home.problemSolutionHeader,
+        className: "text-center items-center m-0",
+        headingClass: "text-3xl sm:text-4xl tracking-normal",
+        descripClass: "max-w-lg mx-auto",
+      }}
+    />
+  </div>
 
-        {fnRenderFormBelowSection("containerTwo")}
-      </section>
+  <ProblemSolution
+    idData={idHome.home.problemSolutionSection}
+    onButtonClick={(button) =>
+      openCTA("containerTwo", {
+        formMode: button.formMode,
+        benefitMode: button.benefitMode,
+        label: button.label,
+      })
+    }
+  />
+
+  {renderWidget("containerTwo", widgetRegistry)}
+
+  {fnRenderFormBelowSection("containerTwo")}
+</section>
 
       {/* Products Architecture Section */}
       <section
