@@ -23,8 +23,16 @@ export async function GET(request: Request) {
     // This likely maps raw backend data into a structured `TbenefitPdfContentTarget` format
     const LdPageData:TbenefitPdfContentTarget = await fnGetCacheData(LdContext, clTransformerFactory.createTransformer("benefitPdfContents"))
     // Return the fetched and transformed data as JSON response
-    return NextResponse.json(LdPageData.benefitPdfContents)
-  } catch {
+const LdPdfContent = LdPageData.benefitPdfContents?.[0];
+
+if (!LdPdfContent) {
+  return NextResponse.json(
+    { error: "No PDF content found for this benefit type" },
+    { status: 404 }
+  );
+}
+
+return NextResponse.json(LdPdfContent);  } catch {
     // Return an error response with status 500 (Internal Server Error)
     return NextResponse.json(
       { error: "Failed to fetch Benefit Creator Chat Setup" },

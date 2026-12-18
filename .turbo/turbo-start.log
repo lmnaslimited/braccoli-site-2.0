@@ -7,7 +7,7 @@
    - Network:      http://192.168.1.62:3000
 
  [32m[1m✓[22m[39m Starting...
- [32m[1m✓[22m[39m Ready in 380ms
+ [32m[1m✓[22m[39m Ready in 341ms
 Rendering widget: {
   activeSection: [1mnull[22m,
   activeWidget: [1mnull[22m,
@@ -20,28 +20,18 @@ Rendering widget: {
   widgetProps: [1mnull[22m,
   registeredWidgets: [ [32m'form'[39m, [32m'chat'[39m ]
 }
+Error in /api/approval-access: Error: Missing required CRM environment variables
+    at o (.next/server/app/api/approval-access/route.js:2:5481)
+    at p (.next/server/app/api/approval-access/route.js:1:1332)
 LMNAS authentication verification failed: Error: LMNAS_SESSION_SECRET is not configured
     at <unknown> (.next/server/app/api/auth/google/callback/route.js:1:3017)
     at s (.next/server/app/api/auth/google/callback/route.js:1:3074)
     at i (.next/server/app/api/auth/google/callback/route.js:1:3479)
     at c (.next/server/app/api/auth/me/route.js:1:911)
     at l (.next/server/app/api/auth/me/route.js:1:1193)
-Stream request: {
-  context: {
-    benefitType: [32m'roi_calculator'[39m,
-    industry: [32m'Transformer Manufacturing'[39m,
-    entryPage: [32m'/'[39m,
-    leadSource: [32m'Website CTA'[39m,
-    userIntent: [32m'Run roi calculator'[39m
-  },
-  answers: { annualRevenue: [32m'9'[39m },
-  messages: {
-    label: [32m"Thank you for sharing your details. Let's calculate your potential business benefits."[39m,
-    value: [32m"Thank you. Let's move on to the next question."[39m,
-    __typename: [32m'ComponentCoreOptions'[39m
-  }
-}
-Failed to proxy https://eu.i.posthog.com/s?ip=0&_=1797331304801&ver=1.372.10&compression=gzip-js [AggregateError: ] { code: [32m'ETIMEDOUT'[39m }
+Failed to proxy https://eu-assets.i.posthog.com/static/web-vitals.js?v=1.372.10 [AggregateError: ] { code: [32m'ETIMEDOUT'[39m }
+[AggregateError: ] { code: [32m'ETIMEDOUT'[39m }
+Failed to proxy https://eu-assets.i.posthog.com/static/dead-clicks-autocapture.js?v=1.372.10 [AggregateError: ] { code: [32m'ETIMEDOUT'[39m }
 [AggregateError: ] { code: [32m'ETIMEDOUT'[39m }
 Stream request: {
   context: {
@@ -51,20 +41,25 @@ Stream request: {
     leadSource: [32m'Website CTA'[39m,
     userIntent: [32m'Run roi calculator'[39m
   },
-  answers: { annualRevenue: [32m'9'[39m, quoteTurnaroundDays: [32m'20'[39m },
+  answers: { totalQuotePreparationTime: [32m'9'[39m },
   messages: {
     label: [32m"Thank you for sharing your details. Let's calculate your potential business benefits."[39m,
     value: [32m"Thank you. Let's move on to the next question."[39m,
     __typename: [32m'ComponentCoreOptions'[39m
   }
 }
-Failed to proxy https://eu.i.posthog.com/s?ip=0&_=1797331308063&ver=1.372.10&compression=gzip-js [AggregateError: ] { code: [32m'ETIMEDOUT'[39m }
-[AggregateError: ] { code: [32m'ETIMEDOUT'[39m }
-Failed to proxy https://eu.i.posthog.com/i/v0/e?ip=0&_=1797331308064&ver=1.372.10&compression=gzip-js [AggregateError: ] { code: [32m'ETIMEDOUT'[39m }
-[AggregateError: ] { code: [32m'ETIMEDOUT'[39m }
-Failed to proxy https://eu.i.posthog.com/s?retry_count=1&ip=0&_=1797331315853&ver=1.372.10&compression=gzip-js [AggregateError: ] { code: [32m'ETIMEDOUT'[39m }
-[AggregateError: ] { code: [32m'ETIMEDOUT'[39m }
-Failed to proxy https://eu.i.posthog.com/s?ip=0&_=1797331332845&ver=1.372.10&compression=gzip-js [AggregateError: ] { code: [32m'ETIMEDOUT'[39m }
-[AggregateError: ] { code: [32m'ETIMEDOUT'[39m }
-Failed to proxy https://eu.i.posthog.com/s?ip=0&_=1797331343847&ver=1.372.10&compression=gzip-js [AggregateError: ] { code: [32m'ETIMEDOUT'[39m }
-[AggregateError: ] { code: [32m'ETIMEDOUT'[39m }
+Stream request: {
+  context: {
+    benefitType: [32m'roi_calculator'[39m,
+    industry: [32m'Transformer Manufacturing'[39m,
+    entryPage: [32m'/'[39m,
+    leadSource: [32m'Website CTA'[39m,
+    userIntent: [32m'Run roi calculator'[39m
+  },
+  answers: { totalQuotePreparationTime: [32m'9'[39m, monthlyQuoteVolume: [32m'20'[39m },
+  messages: {
+    label: [32m"Thank you for sharing your details. Let's calculate your potential business benefits."[39m,
+    value: [32m"Thank you. Let's move on to the next question."[39m,
+    __typename: [32m'ComponentCoreOptions'[39m
+  }
+}
