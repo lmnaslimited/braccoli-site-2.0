@@ -1,20 +1,22 @@
 import type { TuserSession } from "@repo/middleware/types"
 
-export function upsertBenefitHistory(
-  session: TuserSession,
-  benefitType: string,
-  score?: number,
-): TuserSession["benefitHistory"] {
-  const history = session.benefitHistory ?? []
-  const withoutCurrent = history.filter(
-    (entry) => entry.benefitType !== benefitType,
+export const fnUpsertBenefitHistory = (
+  idSession: TuserSession,
+  iBenefitType: string,
+  iScore?: number,
+): TuserSession["benefitHistory"] => {
+  const LaHistory = idSession.benefitHistory ?? []
+
+  const LaHistoryWithoutCurrent = LaHistory.filter(
+    (LdEntry) => LdEntry.benefitType !== iBenefitType,
   )
+
   return [
-    ...withoutCurrent,
+    ...LaHistoryWithoutCurrent,
     {
-      benefitType,
+      benefitType: iBenefitType,
       lastCalculatedAt: new Date().toISOString(),
-      lastScore: score,
+      lastScore: iScore,
     },
   ]
 }

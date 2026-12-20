@@ -1,69 +1,54 @@
 import { NextResponse } from "next/server"
 import { LBenefitRunRequestSchema } from "@repo/middleware/types"
 import { getSession, saveSession } from "../../../lib/session/session"
-import { buildBenefitPrompt } from "../../../lib/benefit/promptBuilder"
-import { runBenefitWorkflow } from "../../../lib/n8n/client"
-import { parseBenefitJson } from "../../../lib/benefit/jsonParser"
-import { upsertBenefitHistory } from "../../../lib/benefit/benefitSessionStore"
-import { track } from "../../../lib/rudder/chat-track"
+import { fnBuildBenefitPrompt } from "../../../lib/benefit/promptBuilder"
+import { fnRunBenefitWorkflow } from "../../../lib/n8n/client"
+import { fnParseBenefitJson } from "../../../lib/benefit/jsonParser"
+import { fnUpsertBenefitHistory } from "../../../lib/benefit/benefitSessionStore"
 
-export async function POST(request: Request) {
+export async function POST(iRequest: Request) {
   try {
-    const body: unknown = await request.json()
-    const input = LBenefitRunRequestSchema.parse(body)
-    const session = await getSession()
+    const LdBody: unknown = await iRequest.json()
+    const LdInput = LBenefitRunRequestSchema.parse(LdBody)
+    const LdSession = await getSession()
 
-    if (!session || session.sessionId !== input.sessionId) {
+    if (!LdSession || LdSession.sessionId !== LdInput.sessionId) {
       return NextResponse.json(
         { error: "Invalid session", code: "SESSION_INVALID" },
         { status: 401 },
       )
     }
 
-    const prompts = buildBenefitPrompt(input, session)
-    const workflowResponse = await runBenefitWorkflow({
-      session,
-      input,
-      prompts,
+    const LdPrompts = fnBuildBenefitPrompt(LdInput, LdSession)
+
+    const LdWorkflowResponse = await fnRunBenefitWorkflow({
+      session: LdSession,
+      input: LdInput,
+      prompts: LdPrompts,
     })
-    const parsed = parseBenefitJson(workflowResponse)
 
-    if (parsed.followup_required) {
-      await track({
-        anonymousId: session.anonymousId,
-        userId: session.identity?.email,
-        event: "benefit_followup_triggered",
-        properties: { benefitType: input.benefitType },
-      })
+    const LdParsed = fnParseBenefitJson(LdWorkflowResponse)
 
+    if (LdParsed.followup_required) {
       return NextResponse.json({
         ok: true,
         followupRequired: true,
-        followupQuestions: parsed.followupQuestions ?? [],
+        followupQuestions: LdParsed.followupQuestions ?? [],
       })
     }
 
-    session.benefitHistory = upsertBenefitHistory(
-      session,
-      input.benefitType,
-      parsed.result?.score,
+    LdSession.benefitHistory = fnUpsertBenefitHistory(
+      LdSession,
+      LdInput.benefitType,
+      LdParsed.result?.score,
     )
-    await saveSession(session)
 
-    await track({
-      anonymousId: session.anonymousId,
-      userId: session.identity?.email,
-      event: "benefit_completed",
-      properties: {
-        benefitType: input.benefitType,
-        score: parsed.result?.score,
-      },
-    })
+    await saveSession(LdSession)
 
     return NextResponse.json({
       ok: true,
       followupRequired: false,
-      result: parsed.result,
+      result: LdParsed.result,
     })
   } catch {
     return NextResponse.json(

@@ -1,11 +1,10 @@
 import { NextRequest, NextResponse } from "next/server"
 import { z } from "zod"
-import { cacheGet, cacheSet } from "../../../lib/redis/client"
-import { track } from "../../../lib/rudder/chat-track"
+import { fnCacheGet, fnCacheSet } from "../../../lib/redis/client"
 import { getSession, saveSession } from "../../../lib/session/session"
 import type { TuserSession } from "@repo/middleware/types"
 
-const WhoisSchema = z.object({
+const LWhoisSchema = z.object({
   ip: z.string().optional(),
   city: z.string().optional(),
   region: z.string().optional(),
@@ -13,69 +12,86 @@ const WhoisSchema = z.object({
   connection: z.object({ org: z.string().optional() }).optional(),
 })
 
-async function fetchWhois(ip: string) {
-  const key = process.env.WHOIS_IP_API_KEY
-  if (!key || !ip) {
+const fnFetchWhois = async (iIp: string) => {
+  const Lkey = process.env.WHOIS_IP_API_KEY
+
+  if (!Lkey || !iIp) {
     return undefined
   }
 
-  const res = await fetch(`https://ipwho.is/${ip}?apiKey=${key}`)
-  if (!res.ok) return undefined
-  const json: unknown = await res.json()
-  const parsed = WhoisSchema.safeParse(json)
-  if (!parsed.success) return undefined
+  const LdResponse = await fetch(`https://ipwho.is/${iIp}?apiKey=${Lkey}`)
+
+  if (!LdResponse.ok) return undefined
+
+  const LdJson: unknown = await LdResponse.json()
+  const LdParsed = LWhoisSchema.safeParse(LdJson)
+
+  if (!LdParsed.success) return undefined
 
   return {
-    ip,
-    city: parsed.data.city,
-    region: parsed.data.region,
-    country: parsed.data.country,
-    org: parsed.data.connection?.org,
+    ip: iIp,
+    city: LdParsed.data.city,
+    region: LdParsed.data.region,
+    country: LdParsed.data.country,
+    org: LdParsed.data.connection?.org,
     enrichedAt: new Date().toISOString(),
   }
 }
 
-export async function POST(request: NextRequest) {
+export async function POST(iRequest: NextRequest) {
   try {
-    const currentIp =
-      request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? ""
+    const LcurrentIp =
+      iRequest.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? ""
 
-    const existing = (await getSession()) ?? {
+    const LdExisting = (await getSession()) ?? {
       sessionId: crypto.randomUUID(),
       anonymousId: crypto.randomUUID(),
     }
 
-    if (existing.enrichment?.ip !== currentIp) {
-      const emailKey = existing.identity?.email
-        ? `geo:email:${existing.identity.email}`
+    if (LdExisting.enrichment?.ip !== LcurrentIp) {
+      const LemailKey = LdExisting.identity?.email
+        ? `geo:email:${LdExisting.identity.email}`
         : null
-      const ipKey = currentIp ? `geo:ip:${currentIp}` : null
-      const cached =
-        (emailKey ? await cacheGet(emailKey) : null) ??
-        (ipKey ? await cacheGet(ipKey) : null)
 
-      if (cached) {
-        existing.enrichment = JSON.parse(cached)
-      } else if (currentIp) {
-        const whois = await fetchWhois(currentIp)
-        if (whois) {
-          existing.enrichment = whois
-          if (ipKey)
-            await cacheSet(ipKey, JSON.stringify(whois), 60 * 60 * 24 * 30)
-          if (emailKey)
-            await cacheSet(emailKey, JSON.stringify(whois), 60 * 60 * 24 * 30)
+      const LipKey = LcurrentIp ? `geo:ip:${LcurrentIp}` : null
+
+      const Lcached =
+        (LemailKey ? await fnCacheGet(LemailKey) : null) ??
+        (LipKey ? await fnCacheGet(LipKey) : null)
+
+      if (Lcached) {
+        LdExisting.enrichment = JSON.parse(Lcached)
+      } else if (LcurrentIp) {
+        const LdWhois = await fnFetchWhois(LcurrentIp)
+
+        if (LdWhois) {
+          LdExisting.enrichment = LdWhois
+
+          if (LipKey) {
+            await fnCacheSet(
+              LipKey,
+              JSON.stringify(LdWhois),
+              60 * 60 * 24 * 30,
+            )
+          }
+
+          if (LemailKey) {
+            await fnCacheSet(
+              LemailKey,
+              JSON.stringify(LdWhois),
+              60 * 60 * 24 * 30,
+            )
+          }
         }
       }
     }
 
-    await saveSession(existing as TuserSession)
-    await track({
-      anonymousId: existing.anonymousId,
-      event: "benefit_session_started",
-      properties: { sessionId: existing.sessionId },
-    })
+    await saveSession(LdExisting as TuserSession)
 
-    return NextResponse.json({ ok: true, session: existing })
+    return NextResponse.json({
+      ok: true,
+      session: LdExisting,
+    })
   } catch {
     return NextResponse.json(
       {

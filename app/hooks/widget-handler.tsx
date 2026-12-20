@@ -4,94 +4,85 @@ import { useState, useRef } from "react"
 import type { ReactNode } from "react"
 
 import {
-    TformMode,
-    TbenefitType
+  TformMode,
+  TbenefitType,
 } from "@repo/middleware/types"
 
-type WidgetProps = Record<string, unknown>
-type WidgetRegistry = Record<string, React.ComponentType<WidgetProps>>
+type TwidgetProps = Record<string, unknown>
+type TwidgetRegistry = Record<string, React.ComponentType<TwidgetProps>>
 
-export const useWidgetHandler = () => {
-  const [activeSection, setActiveSection] = useState<string | null>(null)
-  const [activeWidget, setActiveWidget] = useState<string | null>(null)
-  const [widgetProps, setWidgetProps] = useState<WidgetProps | null>(null)
+export const fnUseWidgetHandler = () => {
+  const [LactiveSection, fnSetActiveSection] = useState<string | null>(null)
+  const [LactiveWidget, fnSetActiveWidget] = useState<string | null>(null)
+  const [LdWidgetProps, fnSetWidgetProps] = useState<TwidgetProps | null>(null)
 
-  const widgetRef = useRef<HTMLDivElement>(null)
+  const LwidgetRef = useRef<HTMLDivElement>(null)
 
-  const openWidget = (
-    widgetName: string,
-    sectionId: string,
-    props?: WidgetProps
+  const fnOpenWidget = (
+    iWidgetName: string,
+    iSectionId: string,
+    idProps?: TwidgetProps
   ) => {
-    console.log("Opening widget:", widgetName, sectionId, props);
-    if (activeSection === sectionId && activeWidget === widgetName) {
-      setActiveSection(null)
-      setActiveWidget(null)
+    if (LactiveSection === iSectionId && LactiveWidget === iWidgetName) {
+      fnSetActiveSection(null)
+      fnSetActiveWidget(null)
       return
     }
 
-    setActiveSection(sectionId)
-    setActiveWidget(widgetName)
-    setWidgetProps(props || null)
+    fnSetActiveSection(iSectionId)
+    fnSetActiveWidget(iWidgetName)
+    fnSetWidgetProps(idProps || null)
 
     setTimeout(() => {
-      widgetRef.current?.scrollIntoView({
+      LwidgetRef.current?.scrollIntoView({
         behavior: "smooth",
         block: "center",
       })
     }, 100)
   }
 
-const openCTA = (
-  sectionId: string,
-  options: {
-    formMode?: TformMode | null
-    benefitMode?: TbenefitType | null
-    label?: string
+  const fnOpenCTA = (
+    iSectionId: string,
+    idOptions: {
+      formMode?: TformMode | null
+      benefitMode?: TbenefitType | null
+      label?: string
+    }
+  ) => {
+    // Handle the literal "undefined" coming from Strapi
+    const LformMode = idOptions.formMode as string | null | undefined
+
+    if (LformMode && LformMode !== "undefined") {
+      fnOpenWidget("form", iSectionId, {
+        formMode: LformMode as TformMode,
+        formTitle: idOptions.label,
+      })
+      return
+    }
+
+    if (idOptions.benefitMode) {
+      fnOpenWidget("chat", iSectionId, {
+        benefitType: idOptions.benefitMode,
+      })
+    }
   }
-) => {
-  console.log("CTA clicked:", options)
 
-  // Handle the literal "undefined" coming from Strapi
-  const formMode = options.formMode as string | null | undefined
-
-  if (formMode && formMode !== "undefined") {
-    openWidget("form", sectionId, {
-      formMode: formMode as TformMode,
-      formTitle: options.label,
-    })
-    return
-  }
-
-  if (options.benefitMode) {
-    openWidget("chat", sectionId, {
-      benefitType: options.benefitMode,
-    })
-  }
-}
-
-  const renderWidget = (
-    sectionId: string,
-    registry: WidgetRegistry
+  const fnRenderWidget = (
+    iSectionId: string,
+    idRegistry: TwidgetRegistry
   ): ReactNode => {
-    console.log("Rendering widget:", {
-  activeSection,
-  activeWidget,
-  widgetProps,
-  registeredWidgets: Object.keys(registry),
-});
-    if (activeSection !== sectionId) return null
-    if (!activeWidget) return null
+    if (LactiveSection !== iSectionId) return null
+    if (!LactiveWidget) return null
 
-    const WidgetComponent = registry[activeWidget]
-    if (!WidgetComponent) return null
+    const LWidgetComponent = idRegistry[LactiveWidget]
+    if (!LWidgetComponent) return null
 
     return (
-      <div ref={widgetRef}>
-        <WidgetComponent {...(widgetProps ?? {})} />
+      <div ref={LwidgetRef}>
+        <LWidgetComponent {...(LdWidgetProps ?? {})} />
       </div>
     )
   }
 
-  return { openCTA, renderWidget }
+  return { fnOpenCTA, fnRenderWidget }
 }

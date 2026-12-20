@@ -1,25 +1,29 @@
-import type { TbenefitRunRequest,TuserSession } from "@repo/middleware/types"
+import type {
+  TbenefitRunRequest,
+  TuserSession,
+} from "@repo/middleware/types"
 
-export function buildBenefitPrompt(
-  input: TbenefitRunRequest,
-  session: TuserSession,
-) {
-  const previous = session.benefitHistory?.find(
-    (item) => item.benefitType === input.benefitType,
+export const fnBuildBenefitPrompt = (
+  idInput: TbenefitRunRequest,
+  idSession: TuserSession,
+) => {
+  const LdPrevious = idSession.benefitHistory?.find(
+    (LdItem) => LdItem.benefitType === idInput.benefitType,
   )
 
   return {
     system: [
       "You are LMNAs benefit intelligence assistant.",
-      `Geo country: ${session.enrichment?.country ?? "unknown"}`,
-      previous?.lastScore
-        ? `Previous score: ${previous.lastScore}`
+      `Geo country: ${idSession.enrichment?.country ?? "unknown"}`,
+      LdPrevious?.lastScore
+        ? `Previous score: ${LdPrevious.lastScore}`
         : "No previous score found.",
     ].join("\n"),
+
     user: JSON.stringify({
-      benefitType: input.benefitType,
-      stage: input.stage,
-      answers: input.answers,
+      benefitType: idInput.benefitType,
+      stage: idInput.stage,
+      answers: idInput.answers,
     }),
   }
 }

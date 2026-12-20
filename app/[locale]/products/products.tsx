@@ -20,6 +20,10 @@ import { getIconComponent } from "@repo/ui/lib/icon";
 import { Tbutton, TformMode, TheroSection, Tproducts } from "@repo/middleware/types";
 import VideoPlayer from "@repo/ui/components/video-player";
 import YoutubePlayer from "@repo/ui/components/youtube-player";
+import { fnUseWidgetHandler } from "../../hooks/widget-handler";
+import { widgetRegistry } from "../../lib/widget-registry";
+
+const { fnRenderWidget, fnOpenCTA } = fnUseWidgetHandler();
 
 
 const renderIcon = (icon: Tbutton["icon"], className?: string) => {

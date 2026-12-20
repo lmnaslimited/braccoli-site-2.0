@@ -1,24 +1,29 @@
 import { LN8NResultSchema, type Tn8NResult } from "@repo/middleware/types"
 
-export function parseBenefitJson(payload: unknown): Tn8NResult {
-  let target = payload
-  if (typeof payload === "string") {
+export const fnParseBenefitJson = (iPayload: unknown): Tn8NResult => {
+  let LTarget = iPayload
+
+  if (typeof iPayload === "string") {
     try {
-      target = JSON.parse(payload)
+      LTarget = JSON.parse(iPayload)
     } catch {
-      target = null
+      LTarget = null
     }
   }
 
-  const parsed = LN8NResultSchema.safeParse(target)
-  if (parsed.success) {
-    return parsed.data
+  const LdParsed = LN8NResultSchema.safeParse(LTarget)
+
+  if (LdParsed.success) {
+    return LdParsed.data
   }
 
-  if (typeof payload === "string") {
-    const retried = LN8NResultSchema.safeParse(JSON.parse(payload.trim()))
-    if (retried.success) {
-      return retried.data
+  if (typeof iPayload === "string") {
+    const LdRetried = LN8NResultSchema.safeParse(
+      JSON.parse(iPayload.trim()),
+    )
+
+    if (LdRetried.success) {
+      return LdRetried.data
     }
   }
 

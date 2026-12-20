@@ -7,55 +7,32 @@
    - Network:      http://10.176.138.80:3000
 
  [32m[1m✓[22m[39m Starting...
- [32m[1m✓[22m[39m Ready in 346ms
-Rendering widget: {
-  activeSection: [1mnull[22m,
-  activeWidget: [1mnull[22m,
-  widgetProps: [1mnull[22m,
-  registeredWidgets: [ [32m'form'[39m, [32m'chat'[39m ]
-}
-Rendering widget: {
-  activeSection: [1mnull[22m,
-  activeWidget: [1mnull[22m,
-  widgetProps: [1mnull[22m,
-  registeredWidgets: [ [32m'form'[39m, [32m'chat'[39m ]
-}
-Error in /api/approval-access: Error: Missing required CRM environment variables
-    at o (.next/server/app/api/approval-access/route.js:2:5481)
-    at p (.next/server/app/api/approval-access/route.js:1:1332)
+ [32m[1m✓[22m[39m Ready in 360ms
+TypeError: Cannot read properties of null (reading 'useState')
+    at n (.next/server/app/[locale]/page.js:5:9141)
+    at 45599 (.next/server/app/[locale]/products/[[...slug]]/page.js:1:4938)
+    at Function.t (.next/server/webpack-runtime.js:1:143)
+ [31m[1m⨯[22m[39m unhandledRejection:  TypeError: Cannot read properties of null (reading 'useState')
+    at n (.next/server/app/[locale]/page.js:5:9141)
+    at 45599 (.next/server/app/[locale]/products/[[...slug]]/page.js:1:4938)
+    at Function.t (.next/server/webpack-runtime.js:1:143)
 LMNAS authentication verification failed: Error: LMNAS_SESSION_SECRET is not configured
-    at <unknown> (.next/server/app/api/auth/google/callback/route.js:1:3017)
-    at s (.next/server/app/api/auth/google/callback/route.js:1:3074)
-    at i (.next/server/app/api/auth/google/callback/route.js:1:3479)
+    at <unknown> (.next/server/app/api/auth/login/route.js:1:3909)
+    at n (.next/server/app/api/auth/login/route.js:1:3966)
+    at i (.next/server/app/api/auth/login/route.js:1:4371)
     at c (.next/server/app/api/auth/me/route.js:1:911)
     at l (.next/server/app/api/auth/me/route.js:1:1193)
-[Error [TimeoutError]: The operation was aborted due to timeout] {
-  code: [33m23[39m,
-  INDEX_SIZE_ERR: [33m1[39m,
-  DOMSTRING_SIZE_ERR: [33m2[39m,
-  HIERARCHY_REQUEST_ERR: [33m3[39m,
-  WRONG_DOCUMENT_ERR: [33m4[39m,
-  INVALID_CHARACTER_ERR: [33m5[39m,
-  NO_DATA_ALLOWED_ERR: [33m6[39m,
-  NO_MODIFICATION_ALLOWED_ERR: [33m7[39m,
-  NOT_FOUND_ERR: [33m8[39m,
-  NOT_SUPPORTED_ERR: [33m9[39m,
-  INUSE_ATTRIBUTE_ERR: [33m10[39m,
-  INVALID_STATE_ERR: [33m11[39m,
-  SYNTAX_ERR: [33m12[39m,
-  INVALID_MODIFICATION_ERR: [33m13[39m,
-  NAMESPACE_ERR: [33m14[39m,
-  INVALID_ACCESS_ERR: [33m15[39m,
-  VALIDATION_ERR: [33m16[39m,
-  TYPE_MISMATCH_ERR: [33m17[39m,
-  SECURITY_ERR: [33m18[39m,
-  NETWORK_ERR: [33m19[39m,
-  ABORT_ERR: [33m20[39m,
-  URL_MISMATCH_ERR: [33m21[39m,
-  QUOTA_EXCEEDED_ERR: [33m22[39m,
-  TIMEOUT_ERR: [33m23[39m,
-  INVALID_NODE_TYPE_ERR: [33m24[39m,
-  DATA_CLONE_ERR: [33m25[39m
+ [31m[1m⨯[22m[39m Error: Product not found: lumi (generic)
+    at h (.next/server/app/[locale]/products/[[...slug]]/page.js:1:26843) {
+  digest: [32m'1957352439'[39m
+}
+ [31m[1m⨯[22m[39m Error: Metadata not found for product: lumi
+    at Module.p (.next/server/app/[locale]/products/[[...slug]]/page.js:1:26531) {
+  digest: [32m'1335055379'[39m
+}
+ [31m[1m⨯[22m[39m Error: Product not found: lumi (generic)
+    at h (.next/server/app/[locale]/products/[[...slug]]/page.js:1:26843) {
+  digest: [32m'1957352439'[39m
 }
 Stream request: {
   context: {
@@ -65,7 +42,7 @@ Stream request: {
     leadSource: [32m'Website CTA'[39m,
     userIntent: [32m'Run roi calculator'[39m
   },
-  answers: { totalQuotePreparationTime: [32m'9'[39m },
+  answers: { totalQuotePreparationTime: [32m'1'[39m },
   messages: {
     label: [32m"Thank you for sharing your details. Let's calculate your potential business benefits."[39m,
     value: [32m"Thank you. Let's move on to the next question."[39m,
@@ -80,10 +57,50 @@ Stream request: {
     leadSource: [32m'Website CTA'[39m,
     userIntent: [32m'Run roi calculator'[39m
   },
-  answers: { totalQuotePreparationTime: [32m'9'[39m, monthlyQuoteVolume: [32m'90'[39m },
+  answers: { totalQuotePreparationTime: [32m'1'[39m, monthlyQuoteVolume: [32m'100'[39m },
   messages: {
     label: [32m"Thank you for sharing your details. Let's calculate your potential business benefits."[39m,
     value: [32m"Thank you. Let's move on to the next question."[39m,
     __typename: [32m'ComponentCoreOptions'[39m
   }
+}
+ [31m[1m⨯[22m[39m Error: Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+    at n (.next/server/app/[locale]/page.js:5:9141)
+    at 45599 (.next/server/app/[locale]/products/[[...slug]]/page.js:1:4938)
+    at Object.t [as require] (.next/server/webpack-runtime.js:1:143) {
+  digest: [32m'2096122937'[39m
+}
+ [31m[1m⨯[22m[39m Error: Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+    at n (.next/server/app/[locale]/page.js:5:9141)
+    at 45599 (.next/server/app/[locale]/products/[[...slug]]/page.js:1:4938)
+    at Object.t [as require] (.next/server/webpack-runtime.js:1:143) {
+  digest: [32m'2096122937'[39m
+}
+ [31m[1m⨯[22m[39m Error: Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+    at n (.next/server/app/[locale]/page.js:5:9141)
+    at 45599 (.next/server/app/[locale]/products/[[...slug]]/page.js:1:4938)
+    at Object.t [as require] (.next/server/webpack-runtime.js:1:143) {
+  digest: [32m'2096122937'[39m
+}
+ [31m[1m⨯[22m[39m Error: Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+    at n (.next/server/app/[locale]/page.js:5:9141)
+    at 45599 (.next/server/app/[locale]/products/[[...slug]]/page.js:1:4938)
+    at Object.t [as require] (.next/server/webpack-runtime.js:1:143) {
+  digest: [32m'2096122937'[39m
 }

@@ -19,7 +19,7 @@ import {
   TheroSection,
   ThomePageTarget,
 } from "@repo/middleware/types";
-import { useWidgetHandler } from "../../hooks/widget-handler";
+import { fnUseWidgetHandler } from "../../hooks/widget-handler";
 import { widgetRegistry } from "../../lib/widget-registry";
 
 export default function Home({ idHome }: { idHome: ThomePageTarget }) {
@@ -31,7 +31,7 @@ const {
   fnCloseForm,
 } = useFormHandler();
 
-const { renderWidget, openCTA } = useWidgetHandler();
+const { fnRenderWidget, fnOpenCTA } = fnUseWidgetHandler();
   const renderIcon = (icon: Tbutton["icon"]) => {
     const LIconName = typeof icon === "string" ? icon : "HelpCircle";
     const LIconComponent = getIconComponent(LIconName);
@@ -62,7 +62,7 @@ onButtonClick={(mode, formTitle) =>
 }
         />
 
-        {renderWidget("containerOne", widgetRegistry)}
+        {fnRenderWidget("containerOne", widgetRegistry)}
       </section>
 
       {/* Social Proof Section */}
@@ -129,7 +129,7 @@ onButtonClick={(mode, formTitle) =>
   <ProblemSolution
     idData={idHome.home.problemSolutionSection}
     onButtonClick={(button) =>
-      openCTA("containerTwo", {
+      fnOpenCTA("containerTwo", {
         formMode: button.formMode,
         benefitMode: button.benefitMode,
         label: button.label,
@@ -137,7 +137,7 @@ onButtonClick={(mode, formTitle) =>
     }
   />
 
-  {renderWidget("containerTwo", widgetRegistry)}
+  {fnRenderWidget("containerTwo", widgetRegistry)}
 
   {fnRenderFormBelowSection("containerTwo")}
 </section>

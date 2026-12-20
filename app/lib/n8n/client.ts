@@ -1,22 +1,25 @@
-export async function runBenefitWorkflow(payload: Record<string, unknown>) {
-  const webhookUrl = process.env.N8N_BENEFIT_WEBHOOK_URL
-  const apiKey = process.env.N8N_API_KEY
-  if (!webhookUrl) {
+export const fnRunBenefitWorkflow = async (
+  idPayload: Record<string, unknown>,
+) => {
+  const LwebhookUrl = process.env.N8N_BENEFIT_WEBHOOK_URL
+  const LapiKey = process.env.N8N_API_KEY
+
+  if (!LwebhookUrl) {
     throw new Error("n8n_not_configured")
   }
 
-  const response = await fetch(webhookUrl, {
+  const LdResponse = await fetch(LwebhookUrl, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      ...(apiKey ? { "x-api-key": apiKey } : {}),
+      ...(LapiKey ? { "x-api-key": LapiKey } : {}),
     },
-    body: JSON.stringify(payload),
+    body: JSON.stringify(idPayload),
   })
 
-  if (!response.ok) {
+  if (!LdResponse.ok) {
     throw new Error("n8n_request_failed")
   }
 
-  return (await response.json()) as unknown
+  return (await LdResponse.json()) as unknown
 }

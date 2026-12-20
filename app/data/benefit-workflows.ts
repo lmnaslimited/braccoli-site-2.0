@@ -3,7 +3,8 @@ import {
   TbenefitQuestionItemTarget,
 } from "@repo/middleware/types"
 
-export const benefitQuestions: Record<
+
+export const TBenefitQuestions: Record<
   TbenefitType,
   TbenefitQuestionItemTarget[]
 > = {

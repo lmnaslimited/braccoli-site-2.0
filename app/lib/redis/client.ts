@@ -1,79 +1,95 @@
-type CacheValue = { value: string; expiresAt: number }
+type TcacheValue = {
+  value: string
+  expiresAt: number
+}
 
-type RedisLike = {
-  get: (key: string) => Promise<string | null>
+type TredisLike = {
+  get: (iKey: string) => Promise<string | null>
   set: (
-    key: string,
-    value: string,
-    mode: "EX",
-    ttlSeconds: number,
+    iKey: string,
+    iValue: string,
+    iMode: "EX",
+    iTtlSeconds: number,
   ) => Promise<unknown>
 }
 
-const memoryCache = new Map<string, CacheValue>()
+const LdMemoryCache = new Map<string, TcacheValue>()
 
-async function loadIoRedis(): Promise<{
-  default: new (url: string) => RedisLike
-} | null> {
+const fnLoadIoRedis = async (): Promise<{
+  default: new (iUrl: string) => TredisLike
+} | null> => {
   try {
-    const dynamicImport = new Function("m", "return import(m)") as (
-      moduleName: string,
-    ) => Promise<{ default: new (url: string) => RedisLike }>
+    const LfnDynamicImport = new Function("m", "return import(m)") as (
+      iModuleName: string,
+    ) => Promise<{ default: new (iUrl: string) => TredisLike }>
 
-    return await dynamicImport("ioredis")
+    return await LfnDynamicImport("ioredis")
   } catch {
     return null
   }
 }
 
-async function createRedisClient(): Promise<RedisLike | null> {
-  const redisModule = await loadIoRedis()
-  if (!redisModule) {
+const fnCreateRedisClient = async (): Promise<TredisLike | null> => {
+  const LdRedisModule = await fnLoadIoRedis()
+
+  if (!LdRedisModule) {
     return null
   }
 
-  const redisUrl = process.env.REDIS_URL
-  if (!redisUrl) {
+  const LredisUrl = process.env.REDIS_URL
+
+  if (!LredisUrl) {
     return null
   }
 
-  const Redis = redisModule.default
-  return new Redis(redisUrl)
+  const LRedis = LdRedisModule.default
+
+  return new LRedis(LredisUrl)
 }
 
-let clientPromise: Promise<RedisLike | null> | null = null
+let LdClientPromise: Promise<TredisLike | null> | null = null
 
-export async function getRedisClient() {
-  if (!clientPromise) {
-    clientPromise = createRedisClient()
+export const fnGetRedisClient = async (): Promise<TredisLike | null> => {
+  if (!LdClientPromise) {
+    LdClientPromise = fnCreateRedisClient()
   }
-  return clientPromise
+
+  return LdClientPromise
 }
 
-export async function cacheGet(key: string): Promise<string | null> {
-  const redis = await getRedisClient()
-  if (redis) {
-    return redis.get(key)
+export const fnCacheGet = async (
+  iKey: string,
+): Promise<string | null> => {
+  const LdRedis = await fnGetRedisClient()
+
+  if (LdRedis) {
+    return LdRedis.get(iKey)
   }
 
-  const item = memoryCache.get(key)
-  if (!item || Date.now() > item.expiresAt) {
-    memoryCache.delete(key)
+  const LdItem = LdMemoryCache.get(iKey)
+
+  if (!LdItem || Date.now() > LdItem.expiresAt) {
+    LdMemoryCache.delete(iKey)
     return null
   }
-  return item.value
+
+  return LdItem.value
 }
 
-export async function cacheSet(
-  key: string,
-  value: string,
-  ttlSeconds: number,
-): Promise<void> {
-  const redis = await getRedisClient()
-  if (redis) {
-    await redis.set(key, value, "EX", ttlSeconds)
+export const fnCacheSet = async (
+  iKey: string,
+  iValue: string,
+  iTtlSeconds: number,
+): Promise<void> => {
+  const LdRedis = await fnGetRedisClient()
+
+  if (LdRedis) {
+    await LdRedis.set(iKey, iValue, "EX", iTtlSeconds)
     return
   }
 
-  memoryCache.set(key, { value, expiresAt: Date.now() + ttlSeconds * 1000 })
+  LdMemoryCache.set(iKey, {
+    value: iValue,
+    expiresAt: Date.now() + iTtlSeconds * 1000,
+  })
 }
