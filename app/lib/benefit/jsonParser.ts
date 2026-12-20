@@ -1,6 +1,6 @@
-import { N8NResultSchema, type N8NResult } from "../../types/benefit"
+import { LN8NResultSchema, type Tn8NResult } from "@repo/middleware/types"
 
-export function parseBenefitJson(payload: unknown): N8NResult {
+export function parseBenefitJson(payload: unknown): Tn8NResult {
   let target = payload
   if (typeof payload === "string") {
     try {
@@ -10,13 +10,13 @@ export function parseBenefitJson(payload: unknown): N8NResult {
     }
   }
 
-  const parsed = N8NResultSchema.safeParse(target)
+  const parsed = LN8NResultSchema.safeParse(target)
   if (parsed.success) {
     return parsed.data
   }
 
   if (typeof payload === "string") {
-    const retried = N8NResultSchema.safeParse(JSON.parse(payload.trim()))
+    const retried = LN8NResultSchema.safeParse(JSON.parse(payload.trim()))
     if (retried.success) {
       return retried.data
     }

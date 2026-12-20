@@ -9,10 +9,8 @@ import type {
   TbenefitPdfData,
   TbenefitType,
   TformMode,
+  TdiscoveryQuestion, TuserSession
 } from "@repo/middleware/types"
-
-import type { DiscoveryQuestion } from "../types/engine";
-import type { TuserSession } from "@repo/middleware/types";
 
 import ChatInput from "../components/chat-input";
 import GreetingBanner from "../components/greeting-banner";
@@ -61,7 +59,7 @@ export default function ChatDrawer({ benefitType }: Props) {
   const [LGreeting, fnSetGreeting] = useState("");
   // State to store the currently active discovery question
   const [LdCurrentQuestion, fnSetCurrentQuestion] =
-    useState<DiscoveryQuestion | null>(null);
+    useState<TdiscoveryQuestion | null>(null);
   // State to store user answers mapped by question id
   const [LaAnswers, fnSetAnswers] = useState<Record<string, string>>({});
 

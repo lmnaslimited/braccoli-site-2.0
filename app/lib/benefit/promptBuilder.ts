@@ -1,9 +1,8 @@
-import type { UserSession } from "../../types/session"
-import type { BenefitRunRequest } from "../../types/benefit"
+import type { TbenefitRunRequest,TuserSession } from "@repo/middleware/types"
 
 export function buildBenefitPrompt(
-  input: BenefitRunRequest,
-  session: UserSession,
+  input: TbenefitRunRequest,
+  session: TuserSession,
 ) {
   const previous = session.benefitHistory?.find(
     (item) => item.benefitType === input.benefitType,

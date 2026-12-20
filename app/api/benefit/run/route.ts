@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server"
-import { BenefitRunRequestSchema } from "../../../types/benefit"
+import { LBenefitRunRequestSchema } from "@repo/middleware/types"
 import { getSession, saveSession } from "../../../lib/session/session"
 import { buildBenefitPrompt } from "../../../lib/benefit/promptBuilder"
 import { runBenefitWorkflow } from "../../../lib/n8n/client"
@@ -10,7 +10,7 @@ import { track } from "../../../lib/rudder/chat-track"
 export async function POST(request: Request) {
   try {
     const body: unknown = await request.json()
-    const input = BenefitRunRequestSchema.parse(body)
+    const input = LBenefitRunRequestSchema.parse(body)
     const session = await getSession()
 
     if (!session || session.sessionId !== input.sessionId) {

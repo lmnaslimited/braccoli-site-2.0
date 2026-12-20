@@ -1,7 +1,6 @@
-import { TbenefitChat } from "@repo/middleware/types"
-import type { UserSession } from "../types/session"
+import { TbenefitChat, TuserSession } from "@repo/middleware/types"
 
-export default function GreetingBanner({ idSession, idContent }: { idSession: UserSession | null, idContent: TbenefitChat | null }) {
+export default function GreetingBanner({ idSession, idContent }: { idSession: TuserSession | null, idContent: TbenefitChat | null }) {
     const LMessage = idSession?.identity?.name
     ? `${idContent?.welcomeBackText ?? "Welcome back"}, ${idSession.identity.name}`
     : idContent?.welcomeNewText ??
