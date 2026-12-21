@@ -23,9 +23,6 @@ import YoutubePlayer from "@repo/ui/components/youtube-player";
 import { fnUseWidgetHandler } from "../../hooks/widget-handler";
 import { widgetRegistry } from "../../lib/widget-registry";
 
-const { fnRenderWidget, fnOpenCTA } = fnUseWidgetHandler();
-
-
 const renderIcon = (icon: Tbutton["icon"], className?: string) => {
   const iconName = typeof icon === "string" ? icon : "HelpCircle";
   const IconComponent = getIconComponent(iconName);
@@ -33,8 +30,8 @@ const renderIcon = (icon: Tbutton["icon"], className?: string) => {
 };
 
 export default function ProductsComp({ idProduct }: { idProduct: Tproducts }) {
-  const { fnHandleFormButtonClick, fnRenderFormBelowSection, LdSectionRefs } =
-    useFormHandler();
+  const { fnRenderWidget, fnOpenCTA } = fnUseWidgetHandler();
+  const { fnHandleFormButtonClick, fnRenderFormBelowSection, LdSectionRefs } = useFormHandler();
   return (
     <>
       {/* Hero Section */}
@@ -49,14 +46,16 @@ export default function ProductsComp({ idProduct }: { idProduct: Tproducts }) {
           })),
         } as TheroSection}
         currentSector={idProduct.sector}
-        onButtonClick={(mode, formTitle) =>
-          fnHandleFormButtonClick(
-            mode as TformMode,
-            "containerOne",
-            formTitle
-          )
-        }
+    onButtonClick={(formMode, label, benefitMode) =>
+      fnOpenCTA("containerOne", {
+        formMode,
+        benefitMode,
+        label,
+      })
+    }
       />
+        {fnRenderWidget("containerOne", widgetRegistry)}
+
         {fnRenderFormBelowSection("containerOne")}
       </section>
 
@@ -116,12 +115,11 @@ export default function ProductsComp({ idProduct }: { idProduct: Tproducts }) {
                           (idBtn.variant as Tbutton["variant"]) ?? "default"
                         }
                         onClick={() =>
-                          idBtn.formMode &&
-                          fnHandleFormButtonClick(
-                            idBtn.formMode as TformMode,
-                            "containerTwo",
-                            idBtn.label
-                          )
+                          fnOpenCTA("containerTwo", {
+                            formMode: idBtn.formMode,
+                            benefitMode: idBtn.benefitMode,
+                            label: idBtn.label,
+                          })
                         }
                       >
                         {idBtn.label}{" "}
